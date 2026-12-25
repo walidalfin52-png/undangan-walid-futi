@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation - Walid & Futi</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --gold:#b38a55;
+ --rose:#b77e83;
+ --dark:#59443e;
+ --cream:#fffaf4;
+ --sage:#82927c;
+}
+
+body{
+ margin:0;
+ color:var(--dark);
+ font-family:Georgia,serif;
+ text-align:center;
+ background:#f7eee7;
+}
+
+/* BACKGROUND FLORAL */
+section{
+ min-height:100vh;
+ padding:65px 20px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 5% 5%,#e8c9c7 0%,transparent 35%),
+ radial-gradient(ellipse at 95% 95%,#d8dfd0 0%,transparent 35%),
+ radial-gradient(ellipse at 90% 5%,#f1dfc8 0%,transparent 30%),
+ linear-gradient(145deg,#fffaf5,#f5e9df,#fff9f2);
+}
+
+section:before{
+ content:"";
+ position:absolute;
+ inset:12px;
+ border:1px solid #c5a474;
+ outline:1px solid #c5a47455;
+ outline-offset:5px;
+ pointer-events:none;
+ z-index:-1;
+}
+
+section:after{
+ content:"❀";
+ position:absolute;
+ top:22px;
+ right:25px;
+ font-size:65px;
+ color:#bd9290;
+ opacity:.24;
+ pointer-events:none;
+ z-index:-1;
+}
+
+.flower{
+ position:absolute;
+ pointer-events:none;
+ z-index:-1;
+ color:#b9858b;
+ opacity:.28;
+ font-size:100px;
+}
+
+.flower.left{
+ left:-18px;
+ bottom:15px;
+ transform:rotate(-25deg);
+}
+
+.flower.right{
+ right:-20px;
+ top:25%;
+ transform:rotate(25deg);
+ color:#899a82;
+}
+
+h1{
+ font-size:clamp(36px,9vw,58px);
+ color:#a47770;
+ font-weight:normal;
+ line-height:1.25;
+ margin:15px 0;
+}
+
+h2{
+ color:#a47770;
+ font-weight:normal;
+}
+
+p{
+ line-height:1.9;
+}
+
+.small{
+ letter-spacing:4px;
+ font-size:12px;
+ color:#a27c58;
+}
+
+.gold-line{
+ width:100px;
+ height:1px;
+ background:var(--gold);
+ margin:15px auto;
+}
+
+.card{
+ width:100%;
+ max-width:460px;
+ padding:27px 20px;
+ margin:15px auto;
+ border:1px solid #d8bd9b;
+ border-radius:4px;
+ background:rgba(255,252,247,.88);
+ box-shadow:0 12px 35px #8b675018;
+ position:relative;
+}
+
+.card:before{
+ content:"✿";
+ position:absolute;
+ top:7px;
+ right:12px;
+ color:#c29a92;
+ opacity:.5;
+ font-size:23px;
+}
+
+button,.btn{
+ display:inline-block;
+ padding:14px 24px;
+ margin:10px;
+ border:1px solid #b38a55;
+ border-radius:30px;
+ background:linear-gradient(135deg,#bd9a6b,#99724c);
+ color:white;
+ font-family:Georgia,serif;
+ font-size:14px;
+ letter-spacing:1px;
+ text-decoration:none;
+ cursor:pointer;
+ position:relative;
+ z-index:10;
+ touch-action:manipulation;
+}
+
+button:active,.btn:active{
+ transform:scale(.97);
+}
+
+#invitation{
+ display:none;
+}
+
+.photo{
+ width:150px;
+ height:180px;
+ object-fit:cover;
+ border-radius:100px 100px 12px 12px;
+ border:4px solid #e6d4b9;
+ margin:12px;
+ background:#f2e6dc;
+}
+
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:9px 0;
+ border:1px solid #d8bd9b;
+ border-radius:8px;
+ background:#fffdfa;
+ font-family:Georgia,serif;
+ font-size:14px;
+}
+
+textarea{min-height:100px}
+
+#musicButton{
+ display:none;
+ position:fixed;
+ bottom:18px;
+ right:18px;
+ z-index:100;
+ border-radius:50%;
+ width:52px;
+ height:52px;
+ padding:0;
+ font-size:23px;
+}
+
+#wishList{text-align:left}
+
+#wishList .card{
+ text-align:left;
+}
+
+#countdown{
+ color:#a47770;
+ font-size:20px;
+ line-height:1.8;
+}
+
+footer{
+ padding:30px;
+ color:#9b7868;
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<section id="cover">
+<div class="flower left">❀</div>
+<div class="flower right">✿</div>
+
+<p class="small">THE WEDDING INVITATION</p>
+<div class="gold-line"></div>
+
+<p>Dengan memohon rahmat dan ridho Allah SWT</p>
+
+<h1>Walid Alfin<br>
+<span style="font-size:30px;color:#bd9b6e">&</span><br>
+Futi Fatun Nabila</h1>
+
+<div class="gold-line"></div>
+<p>27 September 2026</p>
+
+<p>Kepada Yth.<br>Bapak/Ibu/Saudara/i</p>
+
+<button onclick="openInvitation()">BUKA UNDANGAN</button>
+</section>
+
+<main id="invitation">
+
+<!-- MEMPELAI -->
+<section>
+<div class="flower left">❀</div>
+<div class="flower right">✿</div>
+
+<p class="small">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</p>
+
+<h1>Walid & Futi</h1>
+<div class="gold-line"></div>
+
+<p>Dengan penuh rasa syukur dan memohon ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami.</p>
+
+<div class="card">
+<p class="small">THE GROOM</p>
+<img class="photo" id="photo1" alt="Foto Walid">
+<h2>Walid Alfin</h2>
+<p>Putra dari<br>....................................<br>dan<br>....................................</p>
+
+<div style="font-size:38px;color:#bd9b6b">&</div>
+
+<p class="small">THE BRIDE</p>
+<img class="photo" id="photo2" alt="Foto Futi">
+<h2>Futi Fatun Nabila</h2>
+<p>Putri dari<br>....................................<br>dan<br>....................................</p>
+</div>
+
+<div class="card">
+<h2>Foto Mempelai</h2>
+<label>Foto Walid
+<input type="file" accept="image/*" onchange="previewPhoto(event,'photo1')">
+</label>
+<label>Foto Futi
+<input type="file" accept="image/*" onchange="previewPhoto(event,'photo2')">
+</label>
+</div>
+</section>
+
+<!-- COUNTDOWN -->
+<section>
+<div class="flower left">✿</div>
+<p class="small">SAVE THE DATE</p>
+<h1>27 September 2026</h1>
+
+<div class="card">
+<p class="small">COUNTING DOWN TO OUR DAY</p>
+<div id="countdown">Menghitung...</div>
+</div>
+
+<div class="card">
+<p class="small">AKAD NIKAH</p>
+<h2>06.30 WIB</h2>
+<p>Minggu, 27 September 2026</p>
+<div class="gold-line"></div>
+<p class="small">RESEPSI</p>
+<h2>11.00 – 15.00 WIB</h2>
+<p>Minggu, 27 September 2026</p>
+</div>
+</section>
+
+<!-- LOKASI -->
+<section>
+<div class="flower right">❀</div>
+<p class="small">WEDDING LOCATION</p>
+<h1>Lokasi Acara</h1>
+
+<div class="card">
+<h2>Kediaman Mempelai</h2>
+<div class="gold-line"></div>
+<p>Ds. Tratemulyo RT 02 RW 01<br>
+Dk. Tipar Sari</p>
+
+<button onclick="openMap()">BUKA LOKASI ACARA</button>
+</div>
+</section>
+
+<!-- REKENING -->
+<section>
+<p class="small">WEDDING GIFT</p>
+<h1>Tanda Kasih</h1>
+
+<div class="card">
+<div style="font-size:38px;font-weight:bold;color:#176b45">BCA</div>
+<div class="gold-line"></div>
+<p>Nomor Rekening</p>
+<h2>0801194477</h2>
+<p>Atas Nama<br><strong>Walid Alfin</strong></p>
+<button onclick="copyAccount()">SALIN NOMOR REKENING</button>
+</div>
+</section>
+
+<!-- UCAPAN -->
+<section>
+<p class="small">WEDDING WISHES</p>
+<h1>Ucapan & Doa</h1>
+
+<div class="card">
+<input id="guestName" placeholder="Nama Anda">
+<textarea id="guestMessage" placeholder="Tuliskan ucapan dan doa..."></textarea>
+<button onclick="sendWish()">KIRIM UCAPAN</button>
+<div id="wishList"></div>
+<p style="font-size:11px">Ucapan saat ini tersimpan di browser perangkat masing-masing.</p>
+</div>
+</section>
+
+<!-- PENUTUP -->
+<section>
+<div class="flower left">❀</div>
+<div class="flower right">✿</div>
+
+<p class="small">THANK YOU</p>
+<h1>Terima Kasih</h1>
+<div class="gold-line"></div>
+
+<p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+
+<h1 style="font-size:38px">Walid & Futi</h1>
+
+<button onclick="shareInvitation()">BAGIKAN UNDANGAN</button>
+</section>
+
+</main>
+
+<button id="musicButton" onclick="musicMessage()">♫</button>
+
+<script>
+function openInvitation(){
+ document.getElementById('cover').style.display='none';
+ document.getElementById('invitation').style.display='block';
+ document.getElementById('musicButton').style.display='block';
+ window.scrollTo(0,0);
+}
+
+function openMap(){
+ var address='Ds. Tratemulyo RT 02 RW 01 Dk. Tipar Sari Kendal Jawa Tengah';
+ var url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address);
+ window.location.href=url;
+}
+
+function previewPhoto(event,id){
+ var file=event.target.files[0];
+ if(file)document.getElementById(id).src=URL.createObjectURL(file);
+}
+
+function copyAccount(){
+ var number='0801194477';
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(number)
+  .then(function(){alert('Nomor rekening berhasil disalin.');})
+  .catch(function(){prompt('Salin nomor rekening:',number);});
+ }else{
+  prompt('Salin nomor rekening:',number);
+ }
+}
+
+function escapeText(s){
+ return String(s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+ });
+}
+
+function sendWish(){
+ var name=document.getElementById('guestName').value.trim();
+ var message=document.getElementById('guestMessage').value.trim();
+
+ if(!name||!message){
+  alert('Isi nama dan ucapan terlebih dahulu.');
+  return;
+ }
+
+ var wishes=[];
+ try{wishes=JSON.parse(localStorage.getItem('weddingWishes')||'[]');}catch(e){}
+
+ wishes.unshift({name:name,message:message});
+
+ try{localStorage.setItem('weddingWishes',JSON.stringify(wishes));}catch(e){}
+
+ document.getElementById('guestName').value='';
+ document.getElementById('guestMessage').value='';
+ showWishes();
+}
+
+function showWishes(){
+ var wishes=[];
+ try{wishes=JSON.parse(localStorage.getItem('weddingWishes')||'[]');}catch(e){}
+
+ document.getElementById('wishList').innerHTML=wishes.map(function(w){
+  return '<div class="card"><strong>'+escapeText(w.name)+'</strong><p>'+escapeText(w.message)+'</p></div>';
+ }).join('');
+}
+
+function shareInvitation(){
+ var text='Undangan pernikahan Walid Alfin & Futi Fatun Nabila, 27 September 2026.';
+ if(navigator.share){
+  navigator.share({title:'Undangan Walid & Futi',text:text}).catch(function(){});
+ }else{
+  prompt('Salin teks undangan:',text);
+ }
+}
+
+function musicMessage(){
+ alert('Musik belum diaktifkan. Kita dapat menambahkan file MP3 setelah undangan selesai.');
+}
+
+function updateCountdown(){
+ var target=new Date('2026-09-27T06:30:00+07:00').getTime();
+ var diff=target-Date.now();
+ var el=document.getElementById('countdown');
+
+ if(diff<=0){
+  el.textContent='Hari bahagia telah tiba!';
+  return;
+ }
+
+ var d=Math.floor(diff/86400000);
+ var h=Math.floor(diff%86400000/3600000);
+ var m=Math.floor(diff%3600000/60000);
+ var s=Math.floor(diff%60000/1000);
+
+ el.textContent=d+' Hari '+h+' Jam '+m+' Menit '+s+' Detik';
+}
+
+showWishes();
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
