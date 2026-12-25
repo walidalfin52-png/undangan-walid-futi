@@ -3,304 +3,917 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wedding Invitation - Walid & Futi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5eee5">
+<title>Walid & Futi | Wedding Invitation</title>
+
 <style>
-*{box-sizing:border-box}
-:root{--gold:#b38a55;--rose:#b77e83;--dark:#59443e}
-body{margin:0;color:var(--dark);font-family:Georgia,serif;text-align:center;background:#f7eee7}
-section{min-height:100vh;padding:65px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 5% 5%,#e8c9c7 0%,transparent 35%),radial-gradient(ellipse at 95% 95%,#d8dfd0 0%,transparent 35%),radial-gradient(ellipse at 90% 5%,#f1dfc8 0%,transparent 30%),linear-gradient(145deg,#fffaf5,#f5e9df,#fff9f2)}
-section:before{content:"";position:absolute;inset:12px;border:1px solid #c5a474;outline:1px solid #c5a47455;outline-offset:5px;pointer-events:none;z-index:-1}
-section:after{content:"❀";position:absolute;top:22px;right:25px;font-size:65px;color:#bd9290;opacity:.24;pointer-events:none;z-index:-1}
-.flower{position:absolute;pointer-events:none;z-index:-1;color:#b9858b;opacity:.28;font-size:100px}
-.flower.left{left:-18px;bottom:15px;transform:rotate(-25deg)}
-.flower.right{right:-20px;top:25%;transform:rotate(25deg);color:#899a82}
-h1{font-size:clamp(36px,9vw,58px);color:#a47770;font-weight:normal;line-height:1.25;margin:15px 0}
-h2{color:#a47770;font-weight:normal}
-p{line-height:1.9}
-.small{letter-spacing:4px;font-size:12px;color:#a27c58}
-.gold-line{width:100px;height:1px;background:var(--gold);margin:15px auto}
-.card{width:100%;max-width:460px;padding:27px 20px;margin:15px auto;border:1px solid #d8bd9b;border-radius:4px;background:rgba(255,252,247,.9);box-shadow:0 12px 35px #8b675018;position:relative}
-.card:before{content:"✿";position:absolute;top:7px;right:12px;color:#c29a92;opacity:.5;font-size:23px}
-button,.btn{display:inline-block;padding:14px 24px;margin:10px;border:1px solid #b38a55;border-radius:30px;background:linear-gradient(135deg,#bd9a6b,#99724c);color:white;font-family:Georgia,serif;font-size:14px;letter-spacing:1px;text-decoration:none;cursor:pointer;position:relative;z-index:10;touch-action:manipulation}
-button:active{transform:scale(.97)}
-#invitation{display:none}
-.photo{width:150px;height:180px;object-fit:cover;border-radius:100px 100px 12px 12px;border:4px solid #e6d4b9;margin:12px;background:#f2e6dc}
-input,textarea,select{width:100%;padding:13px;margin:9px 0;border:1px solid #d8bd9b;border-radius:8px;background:#fffdfa;font-family:Georgia,serif;font-size:14px;color:#59443e}
-textarea{min-height:100px}
-#musicButton{display:none;position:fixed;bottom:18px;right:18px;z-index:100;border-radius:50%;width:52px;height:52px;padding:0;font-size:23px}
-#wishList{text-align:left}
-#wishList .card{text-align:left}
-#countdown{color:#a47770;font-size:20px;line-height:1.8}
-footer{padding:30px;color:#9b7868}
-.guest-highlight{color:#99724c;font-weight:bold;font-size:19px}
-.note{font-size:12px;color:#927d6b}
+:root {
+  --gold: #bd9655;
+  --gold-light: #f3dfad;
+  --ivory: #fffaf2;
+  --rose: #d9a8a2;
+  --dark: #55443d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--dark);
+  background:
+    radial-gradient(circle at 20% 20%, #fff 0, transparent 35%),
+    linear-gradient(135deg, #f8eee7, #e8d7c9, #f8f0e8);
+  overflow-x: hidden;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ORNAMEN BUNGA */
+.petal {
+  position: fixed;
+  top: -30px;
+  z-index: 0;
+  color: #c99c91;
+  opacity: .45;
+  pointer-events: none;
+  animation: falling linear infinite;
+}
+
+@keyframes falling {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(115vh) rotate(500deg);
+  }
+}
+
+/* COVER 3D */
+#cover {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
+  perspective: 1400px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-book {
+  width: min(390px, 100%);
+  min-height: 590px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.5s cubic-bezier(.2,.8,.2,1);
+}
+
+.cover-book.open {
+  transform: rotateY(-12deg) scale(.94);
+}
+
+.book-front {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.5s cubic-bezier(.2,.8,.2,1);
+  border-radius: 8px 22px 22px 8px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.8), transparent 35%),
+    linear-gradient(135deg, #fffaf0, #e9d6c0 55%, #f8eee2);
+  box-shadow:
+    14px 20px 35px rgba(91,62,46,.22),
+    inset 0 0 0 2px rgba(189,150,85,.55),
+    inset 0 0 0 10px rgba(255,255,255,.4);
+}
+
+.cover-book.open .book-front {
+  transform: rotateY(-155deg);
+}
+
+.book-front::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid var(--gold);
+  border-radius: 5px 15px 15px 5px;
+  pointer-events: none;
+}
+
+.book-front::after {
+  content: "✿";
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  color: var(--gold);
+  font-size: 35px;
+}
+
+.cover-inside {
+  position: absolute;
+  inset: 0;
+  padding: 35px 25px;
+  border-radius: 8px 22px 22px 8px;
+  background: linear-gradient(135deg, #f5e7d7, #fffaf3);
+  box-shadow: inset 0 0 0 2px rgba(189,150,85,.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cover-content {
+  text-align: center;
+  padding: 45px 27px;
+  position: relative;
+  z-index: 2;
+}
+
+.cover-ornament {
+  color: var(--gold);
+  font-size: 38px;
+  margin-bottom: 18px;
+  text-shadow: 0 3px 4px rgba(120,80,30,.2);
+}
+
+.small-heading {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #94734a;
+}
+
+.cover-content h1 {
+  font-size: clamp(35px, 9vw, 48px);
+  line-height: 1.2;
+  margin: 25px 0;
+  color: #a77b3f;
+  text-shadow:
+    1px 1px 0 #fff2d5,
+    2px 3px 2px rgba(104,70,30,.28),
+    0 8px 12px rgba(100,70,40,.15);
+}
+
+.cover-content .and {
+  display: block;
+  font-size: 22px;
+  color: #bd8b83;
+  margin: 8px 0;
+  font-style: italic;
+}
+
+.cover-date {
+  color: #846b59;
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin: 25px 0;
+}
+
+.guest-box {
+  border-top: 1px solid #d6b982;
+  border-bottom: 1px solid #d6b982;
+  padding: 13px 5px;
+  margin: 25px 0;
+  font-size: 13px;
+}
+
+.gold-button {
+  border: 0;
+  border-radius: 50px;
+  padding: 14px 27px;
+  color: white;
+  font-weight: bold;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #d9b777, #a77b3f, #e6ca8c);
+  box-shadow: 0 7px 0 #8c6738, 0 12px 20px #96764b44;
+  transition: .2s;
+}
+
+.gold-button:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #8c6738;
+}
+
+.cover-hint {
+  font-size: 11px;
+  margin-top: 18px;
+  color: #9b8170;
+}
+
+/* UNDANGAN */
+#invitation {
+  display: none;
+  position: relative;
+  z-index: 1;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(25px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.hero {
+  min-height: 90svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 20px;
+  background:
+    linear-gradient(#fff8eeaa,#fff8eecc),
+    radial-gradient(ellipse at center, #fff, #e9d7c5);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before, .hero::after {
+  content: "❀";
+  position: absolute;
+  font-size: 110px;
+  color: #c89c8d;
+  opacity: .17;
+}
+
+.hero::before {
+  top: 20px;
+  left: -15px;
+}
+
+.hero::after {
+  bottom: 15px;
+  right: -15px;
+}
+
+.hero-inner {
+  max-width: 600px;
+}
+
+.hero h1 {
+  color: #a77b3f;
+  font-size: clamp(38px, 10vw, 58px);
+  line-height: 1.2;
+  text-shadow: 2px 4px 5px #8e6d4a44;
+  margin: 22px 0;
+}
+
+.hero .date {
+  letter-spacing: 4px;
+  font-size: 14px;
+}
+
+.hero p {
+  line-height: 1.8;
+}
+
+/* KARTU 3D */
+.section {
+  padding: 65px 18px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 29px;
+  color: #a77b3f;
+  text-shadow: 1px 2px 2px #a77b3f33;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  color: #947d6d;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.card {
+  max-width: 520px;
+  margin: 20px auto;
+  padding: 28px 22px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffdf8, #f0e2d3);
+  border: 1px solid #e0c69b;
+  box-shadow:
+    9px 10px 0 rgba(184,146,91,.13),
+    0 18px 35px rgba(96,66,43,.13),
+    inset 0 1px 0 white;
+  transform: perspective(900px) rotateX(1deg);
+  transition: transform .35s, box-shadow .35s;
+}
+
+.card:active {
+  transform: perspective(900px) rotateX(0deg) translateY(3px);
+  box-shadow: 0 5px 15px #8c674333;
+}
+
+.card h3 {
+  color: #a77b3f;
+  font-size: 22px;
+}
+
+.card p {
+  line-height: 1.8;
+}
+
+.couple-name {
+  font-size: 29px;
+  color: #a77b3f;
+  margin: 12px 0;
+  text-shadow: 1px 2px 2px #b58b5033;
+}
+
+.divider {
+  color: var(--gold);
+  font-size: 28px;
+  margin: 18px 0;
+}
+
+.photo-placeholder {
+  width: 145px;
+  height: 175px;
+  margin: 15px auto;
+  border-radius: 75px 75px 18px 18px;
+  border: 3px solid #d5b77f;
+  background: linear-gradient(145deg, #fff, #e5d2bd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9d8064;
+  overflow: hidden;
+  box-shadow: 0 8px 18px #86633b33;
+}
+
+.photo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-input {
+  display: block;
+  margin: 12px auto;
+  max-width: 220px;
+  font-size: 12px;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 480px;
+  margin: 25px auto;
+}
+
+.time-box {
+  background: linear-gradient(145deg, #fff, #ead8c2);
+  padding: 15px 5px;
+  border-radius: 14px;
+  border: 1px solid #d4b47a;
+  box-shadow: 0 6px 12px #86633b22;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 25px;
+  color: #a77b3f;
+}
+
+.time-box span {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.detail-line {
+  border-bottom: 1px solid #e7d7c4;
+  padding: 12px 0;
+}
+
+.action-button {
+  display: inline-block;
+  margin: 8px 4px;
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: 1px solid #bd9655;
+  color: #8e693a;
+  background: linear-gradient(145deg, #fff, #f1e3d1);
+  box-shadow: 0 5px 0 #d4bd99;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.action-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #d4bd99;
+}
+
+input, select, textarea {
+  width: 100%;
+  max-width: 420px;
+  display: block;
+  margin: 10px auto;
+  padding: 13px;
+  border: 1px solid #d8bd91;
+  border-radius: 12px;
+  background: #fffdf9;
+  color: #59483d;
+  outline: none;
+}
+
+textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.wish {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #e6d4bd;
+  font-size: 13px;
+}
+
+.footer {
+  padding: 55px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #ead8c7, #fff8ee);
+  color: #8b715e;
+}
+
+.footer h2 {
+  color: #a77b3f;
+  font-size: 30px;
+}
+
+@media (max-width: 420px) {
+  .cover-book {min-height: 560px;}
+  .cover-content {padding: 35px 20px;}
+  .section {padding: 50px 14px;}
+  .card {padding: 24px 16px;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
+
 <body>
 
+<div id="petals"></div>
+
+<!-- COVER BUKU 3D -->
 <section id="cover">
-<div class="flower left">❀</div>
-<div class="flower right">✿</div>
-<p class="small">THE WEDDING INVITATION</p>
-<div class="gold-line"></div>
-<p>Dengan memohon rahmat dan ridho Allah SWT</p>
-<h1>Walid Alfin<br><span style="font-size:30px;color:#bd9b6e">&</span><br>Futi Fatun Nabila</h1>
-<div class="gold-line"></div>
-<p>27 September 2026</p>
-<p>Kepada Yth.<br>Bapak/Ibu/Saudara/i</p>
-<div class="guest-highlight" id="coverGuest">Tamu Undangan</div>
-<button onclick="openInvitation()">BUKA UNDANGAN</button>
+  <div class="cover-book" id="coverBook">
+    <div class="book-front">
+      <div class="cover-content">
+        <div class="cover-ornament">❀</div>
+        <div class="small-heading">The Wedding Of</div>
+        <h1>
+          WALID
+          <span class="and">&</span>
+          FUTI
+        </h1>
+        <div class="cover-date">27 SEPTEMBER 2026</div>
+
+        <div class="guest-box">
+          Kepada Yth.<br>
+          <strong id="coverGuest">Bapak/Ibu/Saudara/i</strong>
+        </div>
+
+        <button class="gold-button" onclick="openInvitation()">
+          BUKA UNDANGAN
+        </button>
+
+        <div class="cover-hint">Mohon doa restu untuk hari bahagia kami</div>
+      </div>
+    </div>
+
+    <div class="cover-inside">
+      <div>
+        <div style="font-size:50px;color:#bd9655">❀</div>
+        <h2 style="color:#a77b3f">Walid & Futi</h2>
+        <p>Dengan penuh rasa syukur, kami mengundang Anda.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
+<!-- ISI UNDANGAN -->
 <main id="invitation">
 
-<section>
-<div class="flower left">❀</div>
-<div class="flower right">✿</div>
-<p class="small">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</p>
-<h1>Walid & Futi</h1>
-<div class="gold-line"></div>
-<p>Dengan penuh rasa syukur dan memohon ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami.</p>
-<div class="card">
-<p class="small">THE GROOM</p>
-<img class="photo" id="photo1" alt="Foto Walid">
-<h2>Walid Alfin</h2>
-<p>Putra dari<br>....................................<br>dan<br>....................................</p>
-<div style="font-size:38px;color:#bd9b6b">&</div>
-<p class="small">THE BRIDE</p>
-<img class="photo" id="photo2" alt="Foto Futi">
-<h2>Futi Fatun Nabila</h2>
-<p>Putri dari<br>....................................<br>dan<br>....................................</p>
-</div>
-<div class="card">
-<h2>Foto Mempelai</h2>
-<label>Foto Walid<input type="file" accept="image/*" onchange="previewPhoto(event,'photo1')"></label>
-<label>Foto Futi<input type="file" accept="image/*" onchange="previewPhoto(event,'photo2')"></label>
-<p class="note">Foto yang dipilih di sini hanya tampil pada perangkat ini.</p>
-</div>
-</section>
+  <section class="hero">
+    <div class="hero-inner">
+      <div style="font-size:45px;color:#bd9655">❀</div>
+      <div class="small-heading">The Wedding Celebration</div>
+      <h1>Walid & Futi</h1>
+      <p>
+        Dengan memohon rahmat dan ridho Allah SWT,
+        kami bermaksud menyelenggarakan pernikahan putra-putri kami.
+      </p>
+      <div class="date">MINGGU, 27 SEPTEMBER 2026</div>
+      <div class="divider">✦ ❀ ✦</div>
+      <p id="heroGuest">Kepada Bapak/Ibu/Saudara/i</p>
+    </div>
+  </section>
 
-<section>
-<div class="flower left">✿</div>
-<p class="small">SAVE THE DATE</p>
-<h1>27 September 2026</h1>
-<div class="card">
-<p class="small">COUNTING DOWN TO OUR DAY</p>
-<div id="countdown">Menghitung...</div>
-</div>
-<div class="card">
-<p class="small">AKAD NIKAH</p>
-<h2>06.30 WIB</h2>
-<p>Minggu, 27 September 2026</p>
-<div class="gold-line"></div>
-<p class="small">RESEPSI</p>
-<h2>11.00 – 15.00 WIB</h2>
-<p>Minggu, 27 September 2026</p>
-</div>
-</section>
+  <section class="section">
+    <div class="section-title">Assalamu'alaikum Wr. Wb.</div>
+    <p class="section-subtitle">Dengan memohon rahmat Allah SWT</p>
+    <div class="card">
+      <p>
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami
+        apabila Bapak/Ibu/Saudara/i berkenan hadir untuk
+        memberikan doa restu pada acara pernikahan kami.
+      </p>
+      <div class="divider">❀</div>
+      <div class="photo-placeholder">
+        <img id="photoWalid" alt="Foto Walid" class="hidden">
+        <span id="labelWalid">Foto Mempelai Pria</span>
+      </div>
+      <input class="photo-input" type="file" accept="image/*"
+        onchange="previewPhoto(event,'photoWalid','labelWalid')">
+      <div class="couple-name">WALID ALFIN</div>
+      <p>Putra dari Bapak ....................<br>
+      dan Ibu ....................</p>
 
-<section>
-<div class="flower right">❀</div>
-<p class="small">WEDDING LOCATION</p>
-<h1>Lokasi Acara</h1>
-<div class="card">
-<h2>Kediaman Mempelai</h2>
-<div class="gold-line"></div>
-<p>Ds. Tratemulyo RT 02 RW 01<br>Dk. Tipar Sari</p>
-<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ds%20Tratemulyo%20RT%2002%20RW%2001%20Dk%20Tipar%20Sari%20Kendal%20Jawa%20Tengah" target="_blank" rel="noopener">BUKA LOKASI ACARA</a>
-</div>
-</section>
+      <div class="divider">&</div>
 
-<section>
-<p class="small">WEDDING GIFT</p>
-<h1>Tanda Kasih</h1>
-<div class="card">
-<div style="font-size:38px;font-weight:bold;color:#176b45">BCA</div>
-<div class="gold-line"></div>
-<p>Nomor Rekening</p>
-<h2>0801194477</h2>
-<p>Atas Nama<br><strong>Walid Alfin</strong></p>
-<button onclick="copyAccount()">SALIN NOMOR REKENING</button>
-</div>
-</section>
+      <div class="photo-placeholder">
+        <img id="photoFuti" alt="Foto Futi" class="hidden">
+        <span id="labelFuti">Foto Mempelai Wanita</span>
+      </div>
+      <input class="photo-input" type="file" accept="image/*"
+        onchange="previewPhoto(event,'photoFuti','labelFuti')">
+      <div class="couple-name">FUTI FATUN NABILA</div>
+      <p>Putri dari Bapak ....................<br>
+      dan Ibu ....................</p>
+    </div>
+  </section>
 
-<!-- RSVP -->
-<section id="rsvp">
-<div class="flower left">❀</div>
-<p class="small">PLEASE RESPOND</p>
-<h1>Konfirmasi Kehadiran</h1>
-<div class="card">
-<p>Assalamu'alaikum,</p>
-<p>Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir. Mohon konfirmasi kehadiran melalui formulir berikut.</p>
-<div class="gold-line"></div>
-<label for="rsvpName">Nama tamu</label>
-<input id="rsvpName" placeholder="Nama Anda">
-<label for="attendance">Konfirmasi kehadiran</label>
-<select id="attendance">
-<option value="Hadir">InsyaAllah hadir</option>
-<option value="Tidak Hadir">Mohon maaf, tidak dapat hadir</option>
-<option value="Masih Ragu">Masih belum bisa memastikan</option>
-</select>
-<label for="guestCount">Jumlah tamu yang hadir (termasuk Anda)</label>
-<select id="guestCount">
-<option value="1">1 orang</option>
-<option value="2">2 orang</option>
-<option value="3">3 orang</option>
-<option value="4">4 orang</option>
-<option value="5">5 orang</option>
-</select>
-<button onclick="sendRSVP()">KIRIM KONFIRMASI WHATSAPP</button>
-<p class="note">Konfirmasi akan dikirim ke WhatsApp Bela. Pastikan WhatsApp tersedia di perangkat Anda.</p>
-</div>
-</section>
+  <section class="section">
+    <div class="section-title">Menuju Hari Bahagia</div>
+    <p class="section-subtitle">27 September 2026</p>
 
-<section>
-<p class="small">WEDDING WISHES</p>
-<h1>Ucapan & Doa</h1>
-<div class="card">
-<input id="guestName" placeholder="Nama Anda">
-<textarea id="guestMessage" placeholder="Tuliskan ucapan dan doa..."></textarea>
-<button onclick="sendWish()">KIRIM UCAPAN</button>
-<div id="wishList"></div>
-<p class="note">Ucapan saat ini tersimpan di browser perangkat masing-masing, belum terkumpul secara online.</p>
-</div>
-</section>
+    <div class="countdown">
+      <div class="time-box"><strong id="days">0</strong><span>HARI</span></div>
+      <div class="time-box"><strong id="hours">0</strong><span>JAM</span></div>
+      <div class="time-box"><strong id="minutes">0</strong><span>MENIT</span></div>
+      <div class="time-box"><strong id="seconds">0</strong><span>DETIK</span></div>
+    </div>
+  </section>
 
-<section>
-<div class="flower left">❀</div>
-<div class="flower right">✿</div>
-<p class="small">THANK YOU</p>
-<h1>Terima Kasih</h1>
-<div class="gold-line"></div>
-<p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-<h1 style="font-size:38px">Walid & Futi</h1>
-<button onclick="shareInvitation()">BAGIKAN UNDANGAN</button>
-</section>
+  <section class="section">
+    <div class="section-title">Rangkaian Acara</div>
+    <p class="section-subtitle">Dengan penuh kebahagiaan</p>
+
+    <div class="card">
+      <div class="divider">❀</div>
+      <h3>Akad Nikah</h3>
+      <div class="detail-line">Minggu, 27 September 2026</div>
+      <div class="detail-line">Pukul 06.30 WIB</div>
+      <div class="divider">✦</div>
+      <h3>Resepsi</h3>
+      <div class="detail-line">Minggu, 27 September 2026</div>
+      <div class="detail-line">Pukul 11.00 – 15.00 WIB</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Lokasi Acara</div>
+    <p class="section-subtitle">Kami menantikan kehadiran Anda</p>
+
+    <div class="card">
+      <div style="font-size:38px">📍</div>
+      <h3>Tempat Pernikahan</h3>
+      <p>
+        Ds. Tratemulyo RT 02 RW 01<br>
+        Dk. Tipar Sari
+      </p>
+      <a class="action-button"
+        href="https://www.google.com/maps/search/?api=1&query=Ds.+Tratemulyo+RT+02+RW+01+Dk.+Tipar+Sari"
+        target="_blank" rel="noopener">
+        BUKA GOOGLE MAPS
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Tanda Kasih</div>
+    <p class="section-subtitle">Doa restu Anda merupakan hadiah terindah</p>
+
+    <div class="card">
+      <div style="font-size:38px">🎁</div>
+      <h3>Wedding Gift</h3>
+      <p>Bank BCA</p>
+      <div class="couple-name" style="font-size:24px">0801194477</div>
+      <p>Atas Nama: Walid Alfin</p>
+      <button class="gold-button" onclick="copyAccount()">
+        SALIN NOMOR REKENING
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Konfirmasi Kehadiran</div>
+    <p class="section-subtitle">Mohon konfirmasi kehadiran Anda</p>
+
+    <div class="card">
+      <input id="rsvpName" placeholder="Nama Anda">
+      <select id="rsvpStatus">
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+        <option value="Masih Ragu">Masih Ragu</option>
+      </select>
+      <select id="guestCount">
+        <option value="1">1 Orang</option>
+        <option value="2">2 Orang</option>
+        <option value="3">3 Orang</option>
+        <option value="4">4 Orang</option>
+        <option value="5">5 Orang</option>
+      </select>
+      <button class="gold-button" onclick="sendRSVP()">
+        KIRIM KONFIRMASI
+      </button>
+      <p style="font-size:11px">
+        Konfirmasi akan dikirim melalui WhatsApp kepada Bela.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Ucapan & Doa</div>
+    <p class="section-subtitle">Berikan doa terbaik untuk kedua mempelai</p>
+
+    <div class="card">
+      <input id="wishName" placeholder="Nama Anda">
+      <textarea id="wishMessage" placeholder="Tuliskan ucapan dan doa..."></textarea>
+      <button class="gold-button" onclick="sendWish()">
+        KIRIM UCAPAN
+      </button>
+      <div id="wishList" style="margin-top:20px"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <div class="divider">❀</div>
+      <h2 style="color:#a77b3f">Merupakan suatu kebahagiaan</h2>
+      <p>
+        bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir
+        dan memberikan doa restu.
+      </p>
+      <div class="couple-name">Walid & Futi</div>
+      <p>Wassalamu'alaikum Wr. Wb.</p>
+      <button class="gold-button" onclick="shareInvitation()">
+        BAGIKAN UNDANGAN
+      </button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div style="font-size:35px">❀</div>
+    <h2>Walid & Futi</h2>
+    <p>27 September 2026</p>
+    <p style="font-size:11px">Made with love</p>
+  </footer>
+
 </main>
 
-<button id="musicButton" onclick="musicMessage()">♫</button>
-
 <script>
-var WHATSAPP_BELA = "6283109567180";
-
-function getGuestName(){
- try{
-  var params = new URLSearchParams(window.location.search);
-  return (params.get("to") || "").trim();
- }catch(e){return "";}
+/* NAMA TAMU DARI LINK */
+function getGuestName() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    let name = params.get("to") || params.get("nama") || "";
+    return name.trim();
+  } catch (e) {
+    return "";
+  }
 }
 
-function openInvitation(){
- document.getElementById("cover").style.display="none";
- document.getElementById("invitation").style.display="block";
- document.getElementById("musicButton").style.display="block";
- window.scrollTo(0,0);
+const guestName = getGuestName();
+const greeting = guestName || "Bapak/Ibu/Saudara/i";
+
+document.getElementById("coverGuest").textContent = greeting;
+document.getElementById("heroGuest").textContent =
+  "Kepada Yth. " + greeting;
+
+document.getElementById("rsvpName").value = guestName;
+document.getElementById("wishName").value = guestName;
+
+/* BUKA BUKU 3D */
+function openInvitation() {
+  const book = document.getElementById("coverBook");
+  book.classList.add("open");
+
+  setTimeout(() => {
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("invitation").style.display = "block";
+    window.scrollTo(0, 0);
+  }, 1050);
 }
 
-function previewPhoto(event,id){
- var file=event.target.files[0];
- if(file)document.getElementById(id).src=URL.createObjectURL(file);
+/* ORNAMEN BUNGA JATUH */
+function createPetals() {
+  const container = document.getElementById("petals");
+  const symbols = ["✿", "❀", "✽", "❁"];
+
+  for (let i = 0; i < 13; i++) {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = symbols[i % symbols.length];
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (12 + Math.random() * 17) + "px";
+    petal.style.animationDuration = (10 + Math.random() * 12) + "s";
+    petal.style.animationDelay = (-Math.random() * 20) + "s";
+    container.appendChild(petal);
+  }
+}
+createPetals();
+
+/* HITUNG MUNDUR */
+function updateCountdown() {
+  const target = new Date(2026, 8, 27, 6, 30, 0).getTime();
+  const now = Date.now();
+  let distance = target - now;
+
+  if (distance <= 0) {
+    ["days","hours","minutes","seconds"].forEach(id => {
+      document.getElementById(id).textContent = "0";
+    });
+    return;
+  }
+
+  const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const h = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((distance / (1000 * 60)) % 60);
+  const s = Math.floor((distance / 1000) % 60);
+
+  document.getElementById("days").textContent = d;
+  document.getElementById("hours").textContent = h;
+  document.getElementById("minutes").textContent = m;
+  document.getElementById("seconds").textContent = s;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* FOTO MEMPELAI */
+function previewPhoto(event, imageId, labelId) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Pilih file gambar.");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = document.getElementById(imageId);
+    img.src = e.target.result;
+    img.classList.remove("hidden");
+    document.getElementById(labelId).classList.add("hidden");
+  };
+  reader.readAsDataURL(file);
 }
 
-function copyAccount(){
- var number="0801194477";
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(number)
-  .then(function(){alert("Nomor rekening berhasil disalin.");})
-  .catch(function(){prompt("Salin nomor rekening:",number);});
- }else{prompt("Salin nomor rekening:",number);}
+/* SALIN REKENING */
+function copyAccount() {
+  const account = "0801194477";
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(account)
+      .then(() => alert("Nomor rekening berhasil disalin."))
+      .catch(() => prompt("Salin nomor rekening ini:", account));
+  } else {
+    prompt("Salin nomor rekening ini:", account);
+  }
 }
 
-function sendRSVP(){
- var name=document.getElementById("rsvpName").value.trim();
- var attendance=document.getElementById("attendance").value;
- var count=document.getElementById("guestCount").value;
+/* RSVP WHATSAPP KE BELA */
+function sendRSVP() {
+  const name = document.getElementById("rsvpName").value.trim();
+  const status = document.getElementById("rsvpStatus").value;
+  const count = document.getElementById("guestCount").value;
 
- if(!name){
-  alert("Silakan isi nama tamu terlebih dahulu.");
-  document.getElementById("rsvpName").focus();
-  return;
- }
+  if (!name) {
+    alert("Silakan isi nama terlebih dahulu.");
+    return;
+  }
 
- if(attendance!=="Hadir")count="-";
+  const message =
+    "Assalamu'alaikum, saya ingin mengonfirmasi undangan pernikahan Walid & Futi.%0A%0A" +
+    "Nama: " + name + "%0A" +
+    "Konfirmasi: " + status + "%0A" +
+    "Jumlah tamu: " + count + " orang.%0A%0A" +
+    "Terima kasih.";
 
- var message =
-  "Assalamu'alaikum. Saya ingin mengonfirmasi undangan pernikahan Walid Alfin & Futi Fatun Nabila.%0A%0A"+
-  "Nama: "+encodeURIComponent(name)+"%0A"+
-  "Konfirmasi: "+encodeURIComponent(attendance)+"%0A"+
-  "Jumlah tamu: "+encodeURIComponent(count)+"%0A%0A"+
-  "Terima kasih.";
+  const url = "https://wa.me/6283109567180?text=" +
+    encodeURIComponent(
+      "Assalamu'alaikum, saya ingin mengonfirmasi undangan pernikahan Walid & Futi.\n\n" +
+      "Nama: " + name + "\n" +
+      "Konfirmasi: " + status + "\n" +
+      "Jumlah tamu: " + count + " orang.\n\nTerima kasih."
+    );
 
- var url="https://wa.me/"+WHATSAPP_BELA+"?text="+message;
- window.location.href=url;
+  window.location.href = url;
 }
 
-function escapeText(s){
- return String(s).replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
- });
+/* UCAPAN */
+function sendWish() {
+  const name = document.getElementById("wishName").value.trim();
+  const message = document.getElementById("wishMessage").value.trim();
+
+  if (!name || !message) {
+    alert("Silakan isi nama dan ucapan.");
+    return;
+  }
+
+  const wishes = JSON.parse(localStorage.getItem("walidFutiWishes") || "[]");
+  wishes.unshift({name, message});
+  localStorage.setItem("walidFutiWishes", JSON.stringify(wishes));
+
+  document.getElementById("wishMessage").value = "";
+  showWishes();
+  alert("Ucapan tersimpan di perangkat ini.");
 }
 
-function sendWish(){
- var name=document.getElementById("guestName").value.trim();
- var message=document.getElementById("guestMessage").value.trim();
- if(!name||!message){alert("Isi nama dan ucapan terlebih dahulu.");return;}
- var wishes=[];
- try{wishes=JSON.parse(localStorage.getItem("weddingWishes")||"[]");}catch(e){}
- wishes.unshift({name:name,message:message});
- try{localStorage.setItem("weddingWishes",JSON.stringify(wishes));}catch(e){}
- document.getElementById("guestName").value="";
- document.getElementById("guestMessage").value="";
- showWishes();
-}
+function showWishes() {
+  const wishes = JSON.parse(localStorage.getItem("walidFutiWishes") || "[]");
+  const list = document.getElementById("wishList");
 
-function showWishes(){
- var wishes=[];
- try{wishes=JSON.parse(localStorage.getItem("weddingWishes")||"[]");}catch(e){}
- document.getElementById("wishList").innerHTML=wishes.map(function(w){
-  return '<div class="card"><strong>'+escapeText(w.name)+'</strong><p>'+escapeText(w.message)+'</p></div>';
- }).join("");
-}
+  list.innerHTML = "";
 
-function shareInvitation(){
- var base=window.location.origin+window.location.pathname;
- var guest=getGuestName();
- var url=base+(guest?"?to="+encodeURIComponent(guest):"");
- var text="Undangan pernikahan Walid Alfin & Futi Fatun Nabila, 27 September 2026.%0A"+url;
- if(navigator.share){
-  navigator.share({title:"Undangan Walid & Futi",text:"Undangan pernikahan Walid & Futi",url:url}).catch(function(){});
- }else{
-  prompt("Salin link undangan:",url);
- }
-}
+  wishes.forEach(wish => {
+    const item = document.createElement("div");
+    item.className = "wish";
 
-function musicMessage(){
- alert("Musik belum diaktifkan. Kita dapat menambahkan file MP3 setelah undangan selesai.");
-}
+    const strong = document.createElement("strong");
+    strong.textContent = wish.name;
 
-function updateCountdown(){
- var target=new Date("2026-09-27T06:30:00+07:00").getTime();
- var diff=target-Date.now();
- var el=document.getElementById("countdown");
- if(diff<=0){el.textContent="Hari bahagia telah tiba!";return;}
- var d=Math.floor(diff/86400000);
- var h=Math.floor(diff%86400000/3600000);
- var m=Math.floor(diff%3600000/60000);
- var s=Math.floor(diff%60000/1000);
- el.textContent=d+" Hari "+h+" Jam "+m+" Menit "+s+" Detik";
-}
+    const paragraph = document.createElement("p");
+    paragraph.textContent = wish.message;
 
-(function init(){
- var guest=getGuestName();
- var greeting=guest || "Bapak/Ibu/Saudara/i";
- document.getElementById("coverGuest").textContent=greeting;
- document.getElementById("rsvpName").value=guest;
- document.getElementById("guestName").value=guest;
- showWishes();
- updateCountdown();
- setInterval(updateCountdown,1000);
-})();
+    item.appendChild(strong);
+    item.appendChild(paragraph);
+    list.appendChild(item);
+  });
+}
+showWishes();
+
+/* BAGIKAN LINK UNDANGAN */
+async function shareInvitation() {
+  const url = new URL(window.location.href);
+
+  if (guestName) {
+    url.searchParams.set("to", guestName);
+  }
+
+  const shareData = {
+    title: "Undangan Pernikahan Walid & Futi",
+    text: "Kami mengundang Anda untuk hadir di pernikahan Walid & Futi.",
+    url: url.toString()
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (e) {}
+  } else if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      alert("Link undangan berhasil disalin.");
+    } catch (e) {
+      prompt("Salin link undangan:", url.toString());
+    }
+  } else {
+    prompt("Salin link undangan:", url.toString());
+  }
+}
 </script>
+
 </body>
 </html>
